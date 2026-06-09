@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oxford Evensong — Schedule</title>
+<meta name="description" content="A register of choral evensongs in the colleges of the University of Oxford.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,300;12..96,400;12..96,500;12..96,700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fafaf8;
+    --ink:#0a0a0a;
+    --ink-2:#3a3a3a;
+    --muted:#9a9a96;
+    --rule:#e6e4df;
+    --accent:#e2392b;          /* signal red */
+    --sans:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink)}
+  body{
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:geometricPrecision;
+    font-feature-settings:"ss01","cv01";
+  }
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+  button{appearance:none;background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:0}
+
+  .frame{
+    max-width:1100px;
+    margin:0 auto;
+    padding:32px 36px 96px;
+  }
+  @media (max-width:640px){ .frame{padding:24px 20px 72px} }
+
+  /* HEADER ---------------------------------------------------------- */
+  header.site{
+    display:grid;
+    grid-template-columns: 1fr auto;
+    align-items:end;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--ink);
+    margin-bottom:48px;
+    gap:20px;
+  }
+  .mark{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:18px;
+  }
+  .mark .num{color:var(--ink)}
+  .title{
+    font-family:var(--sans);
+    font-weight:200;
+    font-size:clamp(44px,9vw,108px);
+    line-height:0.92;
+    letter-spacing:-0.03em;
+    font-feature-settings:"ss02";
+  }
+  .title em{font-style:italic;font-weight:300;color:var(--accent)}
+  .colophon{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.05em;
+    color:var(--muted);
+    text-align:right;
+    line-height:1.6;
+  }
+  .colophon .row{white-space:nowrap}
+  @media (max-width:640px){
+    header.site{grid-template-columns:1fr}
+    .colophon{text-align:left}
+  }
+
+  /* TABS ------------------------------------------------------------ */
+  nav.tabs{
+    display:flex;
+    gap:0;
+    margin-bottom:48px;
+    border-bottom:1px solid var(--rule);
+  }
+  nav.tabs button{
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:400;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding:14px 20px 14px 0;
+    margin-right:32px;
+    border-bottom:1px solid transparent;
+    margin-bottom:-1px;
+    transition:color .12s, border-color .12s;
+  }
+  nav.tabs button:hover{color:var(--ink)}
+  nav.tabs button.active{color:var(--ink);border-bottom-color:var(--accent)}
+  nav.tabs button .ix{color:var(--muted);margin-right:8px;font-size:10px}
+  nav.tabs button.active .ix{color:var(--accent)}
+
+
+
+  /* DATA / TERM BAR -------------------------------------------------- */
+  .data-bar{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    margin:-28px 0 48px;
+    padding:14px 0;
+    border-bottom:1px solid var(--rule);
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .data-bar label{display:flex;gap:10px;align-items:center}
+  .data-bar select{
+    appearance:none;-webkit-appearance:none;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    background:transparent;
+    border:0;
+    border-bottom:1px solid var(--ink);
+    padding:4px 22px 4px 0;
+    color:var(--ink);
+    border-radius:0;
+    cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 6l4 4 4-4' fill='none' stroke='%23e2392b' stroke-width='1.5'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 0 center;
+  }
+  .data-bar button,
+  .data-bar .file-button{
+    color:var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+  .data-bar button:hover,
+  .data-bar .file-button:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .data-bar input[type=file]{display:none}
+  .data-status{letter-spacing:0.04em;text-transform:none;color:var(--ink-2)}
+  .data-status.bad{color:var(--accent)}
+  @media (max-width:640px){ .data-bar{margin-top:-28px;gap:14px} }
+
+  /* DATE VIEW ------------------------------------------------------- */
+  .date-row{
+    display:grid;
+    grid-template-columns: auto 1fr auto;
+    gap:32px;
+    align-items:center;
+    margin-bottom:8px;
+  }
+  .date-row .arrow{
+    font-family:var(--sans);
+    font-weight:200;
+    font-size:42px;
+    color:var(--muted);
+    transition:color .12s;
+  }
+  .date-row .arrow:hover{color:var(--accent)}
+  .date-display{
+    text-align:left;
+  }
+  .date-display .weekday{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .date-display .ymd{
+    font-family:var(--sans);
+    font-weight:200;
+    font-size:clamp(40px,8vw,96px);
+    line-height:0.95;
+    letter-spacing:-0.03em;
+    font-feature-settings:"ss02","tnum";
+  }
+  .date-display .ymd em{font-style:italic;font-weight:300}
+
+  .controls{
+    display:flex;
+    gap:24px;
+    align-items:center;
+    margin-top:18px;
+    margin-bottom:42px;
+    padding-top:14px;
+    border-top:1px solid var(--rule);
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .controls input[type=date]{
+    font-family:var(--mono);
+    font-size:12px;
+    background:transparent;
+    border:0;
+    border-bottom:1px solid var(--ink);
+    padding:4px 0;
+    color:var(--ink);
+    border-radius:0;
+  }
+  .controls .jump button{
+    color:var(--muted);
+    margin-right:18px;
+    border-bottom:1px solid transparent;
+    padding-bottom:1px;
+  }
+  .controls .jump button:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  /* SERVICE LIST ---------------------------------------------------- */
+  .services{list-style:none}
+  .row-head{
+    display:grid;
+    grid-template-columns: 110px 1fr 200px 100px;
+    gap:32px;
+    padding:10px 0;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    border-bottom:1px solid var(--ink);
+  }
+  .service{
+    display:grid;
+    grid-template-columns: 110px 1fr 200px 100px;
+    gap:32px;
+    padding:24px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+    cursor:pointer;
+    transition:background .12s;
+  }
+  .service:hover{background:rgba(0,0,0,0.02)}
+  .service .time{
+    font-family:var(--mono);
+    font-size:22px;
+    font-weight:400;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    font-feature-settings:"tnum","zero";
+  }
+  .service.special .time{color:var(--accent)}
+  .service .college{
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:22px;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    line-height:1.2;
+  }
+  .service .college .sub{
+    display:block;
+    font-weight:300;
+    font-size:15px;
+    color:var(--ink-2);
+    margin-top:2px;
+  }
+  .service.special .college .sub::before{
+    content:"●  ";color:var(--accent);font-size:11px;vertical-align:middle;
+  }
+  .service .meta{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    line-height:1.5;
+  }
+  .service .meta .director{display:block;color:var(--ink-2);text-transform:uppercase;font-size:10px;letter-spacing:0.14em;margin-bottom:2px}
+  .service .indicator{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    text-align:right;
+    transition:color .12s;
+  }
+  .service:hover .indicator{color:var(--accent)}
+  .service.open .indicator{color:var(--accent)}
+
+  .service .details{
+    grid-column:1 / -1;
+    margin-top:18px;
+    padding:20px 24px 22px;
+    background:#fff;
+    border-left:2px solid var(--accent);
+    display:none;
+    font-size:14px;
+    line-height:1.6;
+  }
+  .service.open .details{display:block}
+  .service .details dl{display:grid;grid-template-columns:120px 1fr;gap:8px 24px}
+  .service .details dt{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding-top:3px;
+  }
+  .service .details dd{color:var(--ink-2)}
+  .service .details .actions{margin-top:18px;display:flex;gap:24px;flex-wrap:wrap}
+  .service .details .actions a, .service .details .actions button{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px;
+  }
+  .service .details .actions a:hover, .service .details .actions button:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  @media (max-width:780px){
+    .row-head{grid-template-columns:80px 1fr 60px;gap:18px}
+    .row-head > .meta-h{display:none}
+    .service{grid-template-columns:80px 1fr 60px;gap:18px;padding:20px 0}
+    .service .time{font-size:18px}
+    .service .college{font-size:19px}
+    .service .college .sub{font-size:14px}
+    .service .meta{display:none}
+    .service .details dl{grid-template-columns:1fr}
+    .service .details dt{padding-top:8px}
+  }
+
+  .empty{
+    padding:80px 0;
+    text-align:center;
+    font-family:var(--sans);
+    font-weight:200;
+    font-size:32px;
+    color:var(--muted);
+    letter-spacing:-0.02em;
+    border-bottom:1px solid var(--rule);
+  }
+
+  /* COLLEGE VIEW ---------------------------------------------------- */
+  .college-frame{
+    display:grid;
+    grid-template-columns: 1fr 2fr;
+    gap:48px;
+    margin-bottom:48px;
+  }
+  @media (max-width:780px){ .college-frame{grid-template-columns:1fr} }
+
+  .college-picker label{
+    display:block;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .college-picker select{
+    appearance:none;-webkit-appearance:none;
+    width:100%;
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:32px;
+    letter-spacing:-0.02em;
+    background:transparent;
+    border:0;
+    border-bottom:1px solid var(--ink);
+    padding:8px 24px 8px 0;
+    color:var(--ink);
+    cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 6l4 4 4-4' fill='none' stroke='%23e2392b' stroke-width='1.5'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 0 center;
+  }
+  .college-picker select:focus{outline:0}
+
+  .college-meta{
+    margin-top:24px;
+    padding-top:18px;
+    border-top:1px solid var(--rule);
+    font-family:var(--mono);
+    font-size:11px;
+    line-height:1.7;
+    letter-spacing:0.04em;
+    color:var(--ink-2);
+  }
+  .college-meta .label{
+    display:block;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    font-size:10px;
+    margin-top:14px;
+    margin-bottom:3px;
+  }
+  .college-meta .label:first-child{margin-top:0}
+  .college-meta .verify{margin-top:20px}
+  .college-meta .verify a{
+    font-size:10px;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px;
+  }
+  .college-meta .verify a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  /* TERM VIEW ------------------------------------------------------- */
+  .week{margin-bottom:64px}
+  .week-head{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:baseline;
+    gap:24px;
+    padding-bottom:12px;
+    margin-bottom:18px;
+    border-bottom:1px solid var(--ink);
+  }
+  .week-head .num{
+    font-family:var(--sans);
+    font-weight:200;
+    font-size:64px;
+    line-height:0.9;
+    letter-spacing:-0.04em;
+    font-feature-settings:"tnum";
+  }
+  .week-head .label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    align-self:end;
+    margin-bottom:8px;
+  }
+  .week-head .span{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--ink-2);
+    align-self:end;
+    margin-bottom:8px;
+    text-align:right;
+  }
+
+  .day-row{
+    display:grid;
+    grid-template-columns: 130px 1fr;
+    gap:32px;
+    padding:14px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .day-row .day-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink);
+    padding-top:4px;
+  }
+  .day-row ul{list-style:none}
+  .day-row li{
+    display:grid;
+    grid-template-columns:60px 1fr auto;
+    gap:18px;
+    padding:4px 0;
+    font-size:14px;
+    align-items:baseline;
+  }
+  .day-row li.special{color:var(--accent)}
+  .day-row li .t{font-family:var(--mono);font-size:13px;font-feature-settings:"tnum"}
+  .day-row li .c{font-weight:500}
+  .day-row li .s{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;letter-spacing:0.04em}
+  @media (max-width:640px){
+    .day-row{grid-template-columns:1fr;gap:8px}
+    .day-row li{grid-template-columns:50px 1fr;gap:12px}
+    .day-row li .s{display:none}
+  }
+
+  /* DOWNLOAD ROW ---------------------------------------------------- */
+  .download-row{
+    margin-top:24px;
+    padding-top:18px;
+    border-top:1px solid var(--ink);
+    display:flex;
+    align-items:center;
+    gap:32px;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+  }
+  .download-row .label{color:var(--muted)}
+  .download-row button{
+    color:var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+  .download-row button:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .download-row button::after{content:" \2193"}
+
+  /* FOOTER ---------------------------------------------------------- */
+  footer.site{
+    margin-top:96px;
+    padding-top:24px;
+    border-top:1px solid var(--ink);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    font-family:var(--mono);
+    font-size:11px;
+    line-height:1.7;
+    color:var(--ink-2);
+    letter-spacing:0.04em;
+  }
+  footer.site h4{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:10px;
+    font-weight:400;
+  }
+  footer.site a{color:var(--ink-2);border-bottom-color:var(--rule)}
+  @media (max-width:640px){ footer.site{grid-template-columns:1fr;gap:24px} }
+</style>
+</head>
+<body>
+<div class="frame">
+
+<header class="site">
+  <div>
+    <div class="mark">Index <span class="num">№ 01</span> <span style="margin-left:18px">Oxford</span></div>
+    <h1 class="title">Evensong<em>.</em></h1>
+  </div>
+  <div class="colophon" id="termStrip"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button data-tab="date" class="active"><span class="ix">01</span>By date</button>
+  <button data-tab="college"><span class="ix">02</span>By college</button>
+  <button data-tab="term"><span class="ix">03</span>The term</button>
+</nav>
+
+<div class="data-bar" aria-label="Schedule data controls">
+  <label for="termSelect">Term <select id="termSelect"></select></label>
+  <button id="reloadData" type="button">Reload schedule data</button>
+  <label class="file-button" for="jsonFileInput">Load local JSON<input id="jsonFileInput" type="file" accept="application/json,.json"></label>
+  <span id="dataStatus" class="data-status" aria-live="polite">Loading schedule data…</span>
+</div>
+
+<!-- DATE VIEW -->
+<section id="view-date">
+  <div class="date-row">
+    <button class="arrow" id="prevDay" aria-label="Previous day">&larr;</button>
+    <div class="date-display" id="dateDisplay"></div>
+    <button class="arrow" id="nextDay" aria-label="Next day">&rarr;</button>
+  </div>
+  <div class="controls">
+    <input type="date" id="datePicker">
+    <div class="jump">
+      <button data-jump="today">Today</button>
+      <button data-jump="next-sunday">Next Sunday</button>
+      <button data-jump="term-start">Term start</button>
+    </div>
+  </div>
+
+  <div class="row-head">
+    <div>Time</div>
+    <div>Foundation</div>
+    <div class="meta-h">Choir</div>
+    <div style="text-align:right">·</div>
+  </div>
+  <ul class="services" id="serviceList"></ul>
+  <div class="download-row" id="dateDownloads"></div>
+</section>
+
+<!-- COLLEGE VIEW -->
+<section id="view-college" hidden>
+  <div class="college-frame">
+    <div>
+      <div class="college-picker">
+        <label>Foundation</label>
+        <select id="collegeSelect"></select>
+      </div>
+      <div class="college-meta" id="collegeMeta"></div>
+    </div>
+    <div>
+      <div class="row-head">
+        <div>Time</div>
+        <div>Date</div>
+        <div class="meta-h">Service</div>
+        <div></div>
+      </div>
+      <ul class="services" id="collegeServices"></ul>
+    </div>
+  </div>
+  <div class="download-row" id="collegeDownloads"></div>
+</section>
+
+<!-- TERM VIEW -->
+<section id="view-term" hidden>
+  <div id="termContent"></div>
+  <div class="download-row" id="termDownloads"></div>
+</section>
+
+<footer class="site">
+  <div>
+    <h4>About</h4>
+    Choral Evensong has been sung in the Anglican tradition since the sixteenth century. Each service runs about forty-five minutes. Visitors are welcome at every service listed here, free of charge, with no expectation of belief or prior familiarity. Sit, listen, leave when it ends.
+  </div>
+  <div>
+    <h4>Verification</h4>
+    Times and choirs are verified term by term. Services occasionally move at short notice — every entry links to the chapel's own page. This is an unofficial index, not a University or college publication. Compiled with care; corrections welcome.
+  </div>
+</footer>
+
+</div>
+
+<script>
+/* ============================================================
+   EXTERNAL DATA
+   ------------------------------------------------------------
+   The schedule now lives in data/schedule.json so the site can be
+   updated each term without touching the HTML. The reload button
+   fetches a fresh copy with a cache-busting query string. The local
+   JSON picker is for previewing corrections before uploading them.
+   ============================================================ */
+
+const DATA_URL = 'data/schedule.json';
+let TERMS = [];
+let COLLEGES = [];
+let DATA_META = {};
+
+function setDataStatus(message, bad=false){
+  const el=document.querySelector('#dataStatus');
+  if(!el) return;
+  el.textContent=message;
+  el.classList.toggle('bad',!!bad);
+}
+function validateScheduleData(data){
+  if(!data || !Array.isArray(data.terms) || !Array.isArray(data.colleges)){
+    throw new Error('JSON must contain "terms" and "colleges" arrays.');
+  }
+  if(!data.terms.length) throw new Error('No terms found in schedule JSON.');
+  if(!data.colleges.length) throw new Error('No colleges found in schedule JSON.');
+  for(const t of data.terms){
+    for(const k of ['id','name','fullTermStart','fullTermEnd','weekZeroStart','weekNineEnd']){
+      if(!t[k]) throw new Error(`Term entry is missing ${k}.`);
+    }
+  }
+  for(const c of data.colleges){
+    if(!c.id || !c.name) throw new Error('A college is missing id or name.');
+    if(!Array.isArray(c.pattern)) c.pattern=[];
+    if(!c.overrides) c.overrides={};
+  }
+}
+async function loadScheduleData({cacheBust=false,file=null}={}){
+  try{
+    setDataStatus(file ? `Reading ${file.name}…` : 'Loading schedule data…');
+    let data;
+    if(file){
+      data=JSON.parse(await file.text());
+    } else {
+      const url=DATA_URL + (cacheBust ? `?v=${Date.now()}` : '');
+      const res=await fetch(url,{cache: cacheBust ? 'reload' : 'default'});
+      if(!res.ok) throw new Error(`${res.status} ${res.statusText}`.trim());
+      data=await res.json();
+    }
+    validateScheduleData(data);
+    DATA_META=data.meta||{};
+    TERMS=[...data.terms].sort((a,b)=>a.fullTermStart.localeCompare(b.fullTermStart));
+    COLLEGES=data.colleges;
+
+    const preferredTerm=TERMS.find(t=>t.id===state.termId) || currentOrUpcomingTerm() || TERMS[0];
+    state.termId=preferredTerm.id;
+    if(!COLLEGES.some(c=>c.id===state.college)){
+      const first=[...COLLEGES].sort((a,b)=>a.name.localeCompare(b.name))[0];
+      state.college=first ? first.id : null;
+    }
+    const collegeSelect=document.querySelector('#collegeSelect');
+    if(collegeSelect) collegeSelect.innerHTML='';
+    renderTermSelect();
+
+    if(!state.dateInitialised){
+      const t=selectedTerm();
+      const today=startOfDay(new Date());
+      const inTerm=t && today>=parseYmd(t.weekZeroStart) && today<=parseYmd(t.weekNineEnd||t.fullTermEnd);
+      state.date = inTerm ? today : parseYmd(t.fullTermStart);
+      state.dateInitialised=true;
+    }
+
+    renderTermStrip();
+    setTab(state.tab || 'date');
+    const updated=DATA_META.updated ? ` · updated ${DATA_META.updated}` : '';
+    setDataStatus(`${file ? 'Loaded local JSON' : 'Loaded schedule data'}${updated}.`);
+  } catch(err){
+    console.error(err);
+    setDataStatus(`Could not load schedule data: ${err.message}`,true);
+  }
+}
+
+/* ============================================================
+   DATE / WEEK HELPERS
+   ============================================================ */
+function pad2(n){ return String(n).padStart(2,'0'); }
+function ymd(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function parseYmd(s){
+  // Build date in local time at noon to avoid DST edge issues with day arithmetic
+  const [y,m,d]=s.split('-').map(Number);
+  return new Date(y,m-1,d,12,0,0,0);
+}
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function startOfDay(d){ const x=new Date(d); x.setHours(0,0,0,0); return x; }
+function sameDay(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
+const DAY_NAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DAY_ABBR=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function termContaining(date){
+  for(const t of TERMS){
+    const a=parseYmd(t.weekZeroStart), b=parseYmd(t.weekNineEnd||t.fullTermEnd);
+    if(date>=a && date<=b) return t;
+  }
+  return null;
+}
+function currentOrUpcomingTerm(){
+  if(!TERMS.length) return null;
+  const now=startOfDay(new Date());
+  let best=null;
+  for(const t of TERMS){
+    const end=parseYmd(t.weekNineEnd||t.fullTermEnd);
+    if(end>=now){ if(!best || parseYmd(t.weekZeroStart)<parseYmd(best.weekZeroStart)) best=t; }
+  }
+  return best || TERMS[TERMS.length-1];
+}
+// Trinity-style week number: 1 = the week starting fullTermStart (a Sunday). 0 = the Sunday-Saturday before that.
+function weekNumberInTerm(date,term){
+  const start=parseYmd(term.fullTermStart);
+  const diffDays=Math.floor((startOfDay(date)-startOfDay(start))/86400000);
+  // Sundays start each week. Compute weeks since term start, allowing negatives.
+  const weekIndex=Math.floor(diffDays/7)+1;
+  return weekIndex; // 0 = 0th week (the Sun-Sat before term), 1..8 Full Term, 9+ after
+}
+function weekRangeForNumber(n,term){
+  const start=parseYmd(term.fullTermStart);
+  const sun=addDays(start,(n-1)*7);
+  const sat=addDays(sun,6);
+  return [sun,sat];
+}
+
+/* ============================================================
+   SERVICE GENERATION
+   ------------------------------------------------------------
+   For a given date, return all services that day, drawn from each
+   college's pattern (filtered by term/week rules) plus overrides.
+   ============================================================ */
+function servicesOnDate(date){
+  const day=date.getDay();
+  const term=termContaining(date);
+  const dateStr=ymd(date);
+  const out=[];
+
+  for(const college of COLLEGES){
+    // 1. Gather any overrides for this date
+    const overrides=(term && college.overrides[term.id])||[];
+    const todays=overrides.filter(o=>o.date===dateStr);
+    const cancelled=todays.some(o=>o.cancel);
+    const replaces=todays.filter(o=>o.replace);
+    const additions=todays.filter(o=>!o.cancel && !o.replace);
+
+    // 2. Regular services from pattern (only if a term is in progress, or if college runs in vacation)
+    let regulars=[];
+    if(term || college.runsInVacation){
+      const inFullTerm = term && date>=parseYmd(term.fullTermStart) && date<=parseYmd(term.fullTermEnd);
+      const wk = term ? weekNumberInTerm(date,term) : null;
+
+      for(const p of college.pattern){
+        if(p.day!==day) continue;
+        // College runs only in Full Term unless runsInVacation:
+        if(!college.runsInVacation && !inFullTerm) continue;
+        // Pattern entry can restrict to certain weeks
+        if(p.weeks && (!wk || !p.weeks.includes(wk))) continue;
+        regulars.push({...p});
+      }
+    }
+
+    // 3. Apply cancel/replace
+    if(cancelled){ regulars=[]; }
+    else if(replaces.length){
+      // Drop regulars that share a time slot with a replacement; otherwise replace all regulars for the day.
+      regulars = [];
+    }
+
+    // 4. Build emit list
+    const emit = [
+      ...regulars.map(p=>({time:p.time,service:p.service,special:false,note:p.note||null,source:'pattern'})),
+      ...replaces.map(o=>({time:o.time,service:o.service,special:!!o.special,note:o.note||null,source:'replace'})),
+      ...additions.map(o=>({time:o.time,service:o.service,special:!!o.special,note:o.note||null,source:'add'}))
+    ];
+
+    for(const s of emit){
+      out.push({college,...s});
+    }
+  }
+
+  out.sort((a,b)=>{
+    if(a.time!==b.time) return a.time.localeCompare(b.time);
+    return a.college.name.localeCompare(b.college.name);
+  });
+  return out;
+}
+
+function servicesForCollegeInTerm(college,term){
+  const start=parseYmd(term.weekZeroStart);
+  const end=parseYmd(term.weekNineEnd||term.fullTermEnd);
+  const out=[];
+  for(let d=new Date(start); d<=end; d=addDays(d,1)){
+    const all=servicesOnDate(d);
+    for(const s of all){ if(s.college.id===college.id) out.push({date:new Date(d),...s}); }
+  }
+  return out;
+}
+
+function servicesForTerm(term){
+  const start=parseYmd(term.weekZeroStart);
+  const end=parseYmd(term.weekNineEnd||term.fullTermEnd);
+  const out=[];
+  for(let d=new Date(start); d<=end; d=addDays(d,1)){
+    const all=servicesOnDate(d);
+    for(const s of all) out.push({date:new Date(d),...s});
+  }
+  return out;
+}
+
+/* ============================================================
+   ICS GENERATION (with Europe/London VTIMEZONE)
+   ============================================================ */
+const VTZ = [
+'BEGIN:VTIMEZONE',
+'TZID:Europe/London',
+'X-LIC-LOCATION:Europe/London',
+'BEGIN:STANDARD',
+'DTSTART:19711031T020000',
+'RRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10',
+'TZOFFSETFROM:+0100',
+'TZOFFSETTO:+0000',
+'TZNAME:GMT',
+'END:STANDARD',
+'BEGIN:DAYLIGHT',
+'DTSTART:19710328T010000',
+'RRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3',
+'TZOFFSETFROM:+0000',
+'TZOFFSETTO:+0100',
+'TZNAME:BST',
+'END:DAYLIGHT',
+'END:VTIMEZONE'].join('\r\n');
+
+function icsEscape(s){
+  return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+}
+function dtLocal(date,timeStr){
+  const [hh,mm]=timeStr.split(':').map(Number);
+  const y=date.getFullYear(), m=pad2(date.getMonth()+1), d=pad2(date.getDate());
+  return `${y}${m}${d}T${pad2(hh)}${pad2(mm)}00`;
+}
+function plus45(timeStr){
+  const [hh,mm]=timeStr.split(':').map(Number);
+  let m=mm+45, h=hh;
+  if(m>=60){ h+=1; m-=60; }
+  if(h>=24){ h-=24; }
+  return pad2(h)+':'+pad2(m);
+}
+function utcStamp(){
+  const d=new Date();
+  return d.getUTCFullYear()
+    +pad2(d.getUTCMonth()+1)
+    +pad2(d.getUTCDate())+'T'
+    +pad2(d.getUTCHours())
+    +pad2(d.getUTCMinutes())
+    +pad2(d.getUTCSeconds())+'Z';
+}
+function vevent(s){
+  const start=dtLocal(s.date,s.time);
+  const end  =dtLocal(s.date,plus45(s.time));
+  const uid  = `${ymd(s.date)}-${s.time.replace(':','')}-${s.college.id}@oxford-evensong`;
+  const summary = `${s.service} \u2014 ${s.college.short||s.college.name}`;
+  const descParts=[
+    s.service,
+    s.college.choir?`Choir: ${s.college.choir}`:'',
+    s.college.entrance?`Entrance: ${s.college.entrance}`:'',
+    s.college.note?`Notes: ${s.college.note}`:'',
+    s.note?`Today: ${s.note}`:'',
+    s.college.url?`More: ${s.college.url}`:''
+  ].filter(Boolean).join('\n');
+  const location = `${s.college.name}, ${s.college.address||'Oxford'}`;
+  return [
+    'BEGIN:VEVENT',
+    `UID:${uid}`,
+    `DTSTAMP:${utcStamp()}`,
+    `DTSTART;TZID=Europe/London:${start}`,
+    `DTEND;TZID=Europe/London:${end}`,
+    `SUMMARY:${icsEscape(summary)}`,
+    `LOCATION:${icsEscape(location)}`,
+    `DESCRIPTION:${icsEscape(descParts)}`,
+    s.college.url?`URL:${s.college.url}`:'',
+    'END:VEVENT'
+  ].filter(Boolean).join('\r\n');
+}
+function buildIcs(services,calName){
+  const events=services.map(vevent).join('\r\n');
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Oxford Evensong//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${icsEscape(calName)}`,
+    `X-WR-TIMEZONE:Europe/London`,
+    VTZ,
+    events,
+    'END:VCALENDAR'
+  ].join('\r\n');
+}
+function downloadIcs(filename,text){
+  const blob=new Blob([text],{type:'text/calendar;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=filename; document.body.appendChild(a); a.click();
+  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},0);
+}
+
+/* ============================================================
+   RENDER (Minimalist Modern)
+   ============================================================ */
+const $ = sel => document.querySelector(sel);
+const state = { tab:'date', date:startOfDay(new Date()), college:'magdalen', termId:null, dateInitialised:false };
+
+function fmtTime(t){
+  // 24-hour with full stops: "18.05" — Swiss/transit style
+  return t.replace(':','.');
+}
+function fmtTimeLong(t){
+  let [h,m]=t.split(':').map(Number);
+  const ampm=h<12?'am':'pm'; if(h===0) h=12; else if(h>12) h-=12;
+  return `${h}.${pad2(m)} ${ampm}`;
+}
+function dayLabel(d){ return `${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`; }
+function shortDayLabel(d){ return `${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTH_NAMES[d.getMonth()]}`; }
+
+function selectedTerm(){
+  return TERMS.find(t=>t.id===state.termId) || currentOrUpcomingTerm() || TERMS[0] || null;
+}
+function renderTermSelect(){
+  const sel=$('#termSelect');
+  if(!sel) return;
+  sel.innerHTML='';
+  TERMS.forEach(t=>{
+    const o=document.createElement('option');
+    o.value=t.id; o.textContent=t.name;
+    sel.appendChild(o);
+  });
+  if(state.termId) sel.value=state.termId;
+}
+function renderTermStrip(){
+  const t = selectedTerm();
+  if(!t) return;
+  const fs=parseYmd(t.fullTermStart), fe=parseYmd(t.fullTermEnd);
+  const updated=DATA_META.updated ? `Data · ${DATA_META.updated}` : `${COLLEGES.length} foundations indexed`;
+  $('#termStrip').innerHTML = `
+    <div class="row">${t.name.toUpperCase()}</div>
+    <div class="row">Full Term · ${pad2(fs.getDate())}.${pad2(fs.getMonth()+1)} – ${pad2(fe.getDate())}.${pad2(fe.getMonth()+1)}</div>
+    <div class="row">${COLLEGES.length} foundations indexed · ${updated}</div>`;
+}
+
+function setTab(name){
+  state.tab=name;
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  $('#view-date').hidden=name!=='date';
+  $('#view-college').hidden=name!=='college';
+  $('#view-term').hidden=name!=='term';
+  if(name==='date') renderDate();
+  if(name==='college') renderCollege();
+  if(name==='term') renderTerm();
+}
+
+function renderDate(){
+  const d=state.date;
+  const wk=termContaining(d) ? weekNumberInTerm(d, termContaining(d)) : null;
+  $('#dateDisplay').innerHTML = `
+    <div class="weekday">${DAY_NAMES[d.getDay()]}${wk!==null ? ` · Week ${wk}` : ''}</div>
+    <div class="ymd">${pad2(d.getDate())}<em>.</em>${pad2(d.getMonth()+1)}<em>.</em>${String(d.getFullYear()).slice(-2)}</div>`;
+  $('#datePicker').value = ymd(d);
+
+  const services = servicesOnDate(d);
+  const list=$('#serviceList');
+  list.innerHTML='';
+
+  if(services.length===0){
+    list.innerHTML='<li class="empty">No services this day.</li>';
+  } else {
+    services.forEach((s,i)=>{
+      const li=document.createElement('li');
+      li.className='service'+(s.special?' special':'');
+      li.innerHTML=`
+        <div class="time">${fmtTime(s.time)}</div>
+        <div class="college">${s.college.name}<span class="sub">${s.service}</span></div>
+        <div class="meta">${s.college.director?`<span class="director">Director</span>${s.college.director}`:''}</div>
+        <div class="indicator">+ open</div>
+        <div class="details">
+          <dl>
+            ${s.college.address?`<dt>Address</dt><dd>${s.college.address}</dd>`:''}
+            ${s.college.entrance?`<dt>Entrance</dt><dd>${s.college.entrance}</dd>`:''}
+            ${s.college.choir?`<dt>Choir</dt><dd>${s.college.choir}</dd>`:''}
+            ${s.college.note?`<dt>Notes</dt><dd>${s.college.note}</dd>`:''}
+            ${s.note?`<dt>Today</dt><dd>${s.note}</dd>`:''}
+          </dl>
+          <div class="actions">
+            ${s.college.url?`<a href="${s.college.url}" target="_blank" rel="noopener">Verify ↗</a>`:''}
+            <button data-add="${i}">Add to calendar</button>
+          </div>
+        </div>`;
+      list.appendChild(li);
+    });
+    list.querySelectorAll('.service').forEach((li,i)=>{
+      li.addEventListener('click',e=>{
+        if(e.target.closest('a,button[data-add]')) return;
+        const open=li.classList.toggle('open');
+        li.querySelector('.indicator').textContent = open?'– close':'+ open';
+      });
+    });
+    list.querySelectorAll('button[data-add]').forEach(btn=>{
+      btn.addEventListener('click',e=>{
+        e.stopPropagation();
+        const s=services[Number(btn.dataset.add)];
+        const ics=buildIcs([{date:d,...s}],`${s.college.short} Evensong`);
+        downloadIcs(`evensong-${s.college.id}-${ymd(d)}.ics`,ics);
+      });
+    });
+  }
+
+  const dr=$('#dateDownloads');
+  dr.innerHTML = services.length ? `
+    <span class="label">Calendar</span>
+    <button id="dlDay">All services this day, .ics</button>` : '';
+  if(services.length) $('#dlDay').addEventListener('click',()=>{
+    const ics=buildIcs(services.map(s=>({date:d,...s})),`Oxford Evensong — ${shortDayLabel(d)}`);
+    downloadIcs(`evensong-${ymd(d)}.ics`,ics);
+  });
+}
+
+function renderCollege(){
+  const sel=$('#collegeSelect');
+  if(!sel.options.length){
+    [...COLLEGES].sort((a,b)=>a.name.localeCompare(b.name)).forEach(c=>{
+      const o=document.createElement('option');
+      o.value=c.id; o.textContent=c.name;
+      sel.appendChild(o);
+    });
+    sel.value=state.college;
+    sel.addEventListener('change',()=>{state.college=sel.value;renderCollege();});
+  }
+  const college=COLLEGES.find(c=>c.id===state.college);
+  const term=selectedTerm();
+  const services=servicesForCollegeInTerm(college,term);
+
+  $('#collegeMeta').innerHTML=`
+    ${college.address?`<span class="label">Address</span>${college.address}`:''}
+    ${college.entrance?`<span class="label">Entrance</span>${college.entrance}`:''}
+    ${college.choir?`<span class="label">Choir</span>${college.choir}`:''}
+    ${college.director?`<span class="label">Director</span>${college.director}`:''}
+    ${college.note?`<span class="label">Notes</span>${college.note}`:''}
+    ${college.url?`<div class="verify"><a href="${college.url}" target="_blank" rel="noopener">Verify with chapel ↗</a></div>`:''}`;
+
+  const list=$('#collegeServices');
+  list.innerHTML='';
+  if(!services.length){
+    list.innerHTML='<li class="empty">No services this term.</li>';
+  } else {
+    services.forEach(s=>{
+      const li=document.createElement('li');
+      li.className='service'+(s.special?' special':'');
+      li.innerHTML=`
+        <div class="time">${fmtTime(s.time)}</div>
+        <div class="college">${shortDayLabel(s.date)}<span class="sub">${s.service}</span></div>
+        <div class="meta">${s.note||''}</div>
+        <div class="indicator">${s.special?'● festal':''}</div>`;
+      list.appendChild(li);
+    });
+  }
+
+  const dr=$('#collegeDownloads');
+  dr.innerHTML = services.length ? `
+    <span class="label">Calendar</span>
+    <button id="dlCollege">${college.short} — entire term, .ics</button>` : '';
+  if(services.length) $('#dlCollege').addEventListener('click',()=>{
+    const ics=buildIcs(services,`${college.short} Evensong — ${term.name}`);
+    downloadIcs(`evensong-${college.id}-${term.id}.ics`,ics);
+  });
+}
+
+function renderTerm(){
+  const term=selectedTerm();
+  const root=$('#termContent');
+  root.innerHTML='';
+
+  for(let w=0; w<=9; w++){
+    const [a,b] = (w===0)
+      ? [parseYmd(term.weekZeroStart), addDays(parseYmd(term.weekZeroStart),6)]
+      : weekRangeForNumber(w,term);
+    if(b < parseYmd(term.weekZeroStart) || a > parseYmd(term.weekNineEnd||term.fullTermEnd)) continue;
+
+    // Collect services for the week first; skip empty weeks
+    const dayBlocks=[];
+    for(let d=new Date(a); d<=b; d=addDays(d,1)){
+      const services=servicesOnDate(d);
+      if(services.length) dayBlocks.push({date:new Date(d),services});
+    }
+    if(!dayBlocks.length) continue;
+
+    const wkEl=document.createElement('div');
+    wkEl.className='week';
+    wkEl.innerHTML=`
+      <div class="week-head">
+        <div class="num">${pad2(w)}</div>
+        <div class="label">Week</div>
+        <div class="span">${a.getDate()} ${MONTH_NAMES[a.getMonth()].slice(0,3)} – ${b.getDate()} ${MONTH_NAMES[b.getMonth()].slice(0,3)}</div>
+      </div>`;
+    dayBlocks.forEach(({date,services})=>{
+      const dr=document.createElement('div');
+      dr.className='day-row';
+      dr.innerHTML=`
+        <div class="day-label">${DAY_ABBR[date.getDay()].toUpperCase()} ${pad2(date.getDate())}.${pad2(date.getMonth()+1)}</div>
+        <ul>${services.map(s=>`
+          <li class="${s.special?'special':''}">
+            <span class="t">${fmtTime(s.time)}</span>
+            <span class="c">${s.college.short||s.college.name}</span>
+            <span class="s">${s.service}</span>
+          </li>`).join('')}
+        </ul>`;
+      wkEl.appendChild(dr);
+    });
+    root.appendChild(wkEl);
+  }
+
+  const all=servicesForTerm(term);
+  $('#termDownloads').innerHTML=`
+    <span class="label">Calendar</span>
+    <button id="dlTerm">All ${all.length} services, .ics</button>`;
+  $('#dlTerm').addEventListener('click',()=>{
+    const ics=buildIcs(all,`Oxford Evensong — ${term.name}`);
+    downloadIcs(`evensong-${term.id}.ics`,ics);
+  });
+}
+
+/* ---- WIRING ---- */
+function wireUi(){
+  document.querySelectorAll('nav.tabs button').forEach(b=>{
+    b.addEventListener('click',()=>setTab(b.dataset.tab));
+  });
+  $('#termSelect').addEventListener('change',e=>{
+    state.termId=e.target.value;
+    renderTermStrip();
+    if(state.tab==='term' || state.tab==='college') setTab(state.tab);
+  });
+  $('#reloadData').addEventListener('click',()=>loadScheduleData({cacheBust:true}));
+  $('#jsonFileInput').addEventListener('change',e=>{
+    const file=e.target.files && e.target.files[0];
+    if(file) loadScheduleData({file});
+    e.target.value='';
+  });
+  $('#prevDay').addEventListener('click',()=>{state.date=addDays(state.date,-1);renderDate();});
+  $('#nextDay').addEventListener('click',()=>{state.date=addDays(state.date,1);renderDate();});
+  $('#datePicker').addEventListener('change',e=>{state.date=parseYmd(e.target.value);renderDate();});
+  document.querySelectorAll('.jump button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const j=b.dataset.jump;
+      if(j==='today') state.date=startOfDay(new Date());
+      else if(j==='next-sunday'){
+        let d=startOfDay(new Date());
+        while(d.getDay()!==0) d=addDays(d,1);
+        state.date=d;
+      } else if(j==='term-start') state.date=parseYmd(selectedTerm().fullTermStart);
+      renderDate();
+    });
+  });
+}
+
+wireUi();
+loadScheduleData();
+</script>
+</body>
+</html>
